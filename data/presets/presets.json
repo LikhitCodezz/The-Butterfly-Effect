@@ -1,0 +1,487 @@
+{
+  "life": [
+    {
+      "id": "life-soup",
+      "name": "Primordial Soup",
+      "description": "A dense random scatter of cells with no structure at all to begin with.",
+      "config": {"width": 168, "height": 168, "wrap": true, "pattern": "random", "density": 0.34, "seed": 1337},
+      "expected": "A turbulent first hundred generations, then islands of stable ash punctuated by blinkers and gliders."
+    },
+    {
+      "id": "life-sparse",
+      "name": "Sparse Soup",
+      "description": "The same rules with far fewer starting cells. Most of the board stays empty.",
+      "config": {"width": 168, "height": 168, "wrap": true, "pattern": "random", "density": 0.14, "seed": 2025},
+      "expected": "Isolated sparks die quickly; the survivors are mostly small still lifes and short oscillators."
+    },
+    {
+      "id": "life-glider",
+      "name": "Glider",
+      "description": "Five cells that translate diagonally forever, returning to their own shape every four generations.",
+      "config": {"width": 120, "height": 120, "wrap": true, "pattern": "glider", "density": 0.34, "seed": 1},
+      "expected": "A single glider crossing the board, wrapping around the toroidal edges."
+    },
+    {
+      "id": "life-lwss",
+      "name": "Lightweight Spaceship",
+      "description": "Nine cells travelling horizontally, the smallest of the spaceship family.",
+      "config": {"width": 140, "height": 120, "wrap": true, "pattern": "lwss", "density": 0.34, "seed": 1},
+      "expected": "A period-4 spaceship crossing the board, two cells per cycle."
+    },
+    {
+      "id": "life-pulsar",
+      "name": "Pulsar",
+      "description": "A large symmetric oscillator that breathes between three phases.",
+      "config": {"width": 140, "height": 140, "wrap": true, "pattern": "pulsar", "density": 0.34, "seed": 1},
+      "expected": "A period-3 oscillation with 48 live cells in its dense phase."
+    },
+    {
+      "id": "life-pentadecathlon",
+      "name": "Pentadecathlon",
+      "description": "Twelve cells stretched into a line that oscillates with period 15.",
+      "config": {"width": 140, "height": 140, "wrap": true, "pattern": "pentadecathlon", "density": 0.34, "seed": 1},
+      "expected": "A long, thin oscillator that repeatedly pinches and reforms."
+    },
+    {
+      "id": "life-gosper",
+      "name": "Gosper Glider Gun",
+      "description": "The first known finite pattern with unbounded growth: it emits a glider every 30 generations.",
+      "config": {"width": 200, "height": 168, "wrap": true, "pattern": "gosper_gun", "density": 0.34, "seed": 1},
+      "expected": "A stationary 36-cell engine firing an endless stream of gliders across the board."
+    },
+    {
+      "id": "life-rpentomino",
+      "name": "R-Pentomino",
+      "description": "Five cells that erupt into one of the most famous methuselahs.",
+      "config": {"width": 168, "height": 168, "wrap": true, "pattern": "r_pentomino", "density": 0.34, "seed": 1},
+      "expected": "Chaotic growth for over 1000 generations before settling into a small collection of still lifes."
+    },
+    {
+      "id": "life-diehard",
+      "name": "Diehard",
+      "description": "Seven cells that survive 130 generations and then vanish completely.",
+      "config": {"width": 120, "height": 120, "wrap": true, "pattern": "diehard", "density": 0.34, "seed": 1},
+      "expected": "A long, sparse transient ending in total extinction around generation 130."
+    },
+    {
+      "id": "life-acorn",
+      "name": "Acorn",
+      "description": "Seven cells that grow for more than 5000 generations and leave 633 cells behind.",
+      "config": {"width": 200, "height": 200, "wrap": true, "pattern": "acorn", "density": 0.34, "seed": 1},
+      "expected": "Slow, spreading growth with gliders escaping in several directions."
+    },
+    {
+      "id": "life-fleet",
+      "name": "Glider Fleet",
+      "description": "Four gliders launched inward from the corners of the world.",
+      "config": {"width": 168, "height": 168, "wrap": true, "pattern": "glider_fleet", "density": 0.34, "seed": 1},
+      "expected": "Four gliders converge, collide and produce a burst of debris and secondary gliders."
+    }
+  ],
+  "brians_brain": [
+    {
+      "id": "brian-sparks",
+      "name": "Spark Field",
+      "description": "A moderate field of randomly firing cells.",
+      "config": {"width": 168, "height": 168, "wrap": true, "density": 0.18, "seed": 42},
+      "expected": "Expanding wave fronts that leave dark refractory trails and never quite settle."
+    },
+    {
+      "id": "brian-sparse",
+      "name": "Sparse Fire",
+      "description": "Very few sparks in a large empty field.",
+      "config": {"width": 200, "height": 200, "wrap": true, "density": 0.04, "seed": 7},
+      "expected": "Isolated pulses that expand, collide and often die out."
+    },
+    {
+      "id": "brian-dense",
+      "name": "Dense Web",
+      "description": "A crowded spark field where wave fronts collide constantly.",
+      "config": {"width": 168, "height": 168, "wrap": true, "density": 0.4, "seed": 3},
+      "expected": "A bright, busy lattice with a large refractory population and fast frontline turnover."
+    },
+    {
+      "id": "brian-wide",
+      "name": "Wide Waves",
+      "description": "A larger world for watching wave fronts travel further.",
+      "config": {"width": 280, "height": 280, "wrap": true, "density": 0.12, "seed": 2024},
+      "expected": "Long-lived fronts crossing the entire board before breaking up."
+    },
+    {
+      "id": "brian-lone",
+      "name": "Lone Pulse",
+      "description": "A single spark in an otherwise ready world.",
+      "config": {"width": 140, "height": 140, "wrap": true, "density": 0.0, "seed": 1},
+      "expected": "Nothing spreads: a lone firing cell needs exactly two firing neighbours to ignite another."
+    }
+  ],
+  "langtons_ant": [
+    {
+      "id": "ant-highway",
+      "name": "The Highway",
+      "description": "The canonical experiment: one ant, an all-white plane.",
+      "config": {"width": 260, "height": 260, "ants": 1, "wrap": true, "initial": "empty", "density": 0.12, "seed": 9},
+      "expected": "About 10,000 steps of chaotic scribbling, then a clean diagonal highway that repeats forever."
+    },
+    {
+      "id": "ant-twin",
+      "name": "Twin Ants",
+      "description": "Two ants share one trail and interfere with each other's local rules.",
+      "config": {"width": 260, "height": 260, "ants": 2, "wrap": true, "initial": "empty", "density": 0.12, "seed": 9},
+      "expected": "A symmetric early phase, followed by an asymmetric trail and a slower highway formation."
+    },
+    {
+      "id": "ant-four",
+      "name": "Four Ants",
+      "description": "Four ants on a large board produce a dense, braided trail.",
+      "config": {"width": 300, "height": 300, "ants": 4, "wrap": true, "initial": "empty", "density": 0.12, "seed": 4},
+      "expected": "Heavy trail interaction; highways may form late or not at all within the observed window."
+    },
+    {
+      "id": "ant-noise",
+      "name": "Noise World",
+      "description": "The ant starts on a board already covered in random black cells.",
+      "config": {"width": 260, "height": 260, "ants": 1, "wrap": true, "initial": "random", "density": 0.12, "seed": 31},
+      "expected": "A different transient, but the same eventual diagonal highway: the attractor is robust."
+    },
+    {
+      "id": "ant-colony",
+      "name": "Ant Colony",
+      "description": "Six ants and scattered black blocks.",
+      "config": {"width": 300, "height": 300, "ants": 6, "wrap": true, "initial": "blocks", "density": 0.16, "seed": 12},
+      "expected": "Rapid, irregular excavation around the blocks before the trail becomes dense."
+    },
+    {
+      "id": "ant-bounded",
+      "name": "Bounded World",
+      "description": "No wrap-around: the ant is confined by the edges.",
+      "config": {"width": 260, "height": 260, "ants": 1, "wrap": false, "initial": "empty", "density": 0.12, "seed": 9},
+      "expected": "The highway eventually hits a wall, which is exactly why the infinite plane matters."
+    }
+  ],
+  "eca": [
+    {
+      "id": "eca-30",
+      "name": "Rule 30",
+      "description": "The canonical chaotic rule, used as a random number generator in Mathematica.",
+      "config": {"rule": 30, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 7},
+      "expected": "A chaotic triangle with a faintly regular left edge and no repetition."
+    },
+    {
+      "id": "eca-90",
+      "name": "Rule 90",
+      "description": "Sierpinski's triangle, generated by a single local rule.",
+      "config": {"rule": 90, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 7},
+      "expected": "A perfect nested Sierpinski gasket."
+    },
+    {
+      "id": "eca-110",
+      "name": "Rule 110",
+      "description": "Proved capable of universal computation by Matthew Cook.",
+      "config": {"rule": 110, "width": 384, "init": "random", "density": 0.5, "wrap": false, "seed": 110},
+      "expected": "Gliders and stationary structures interacting on a textured background."
+    },
+    {
+      "id": "eca-184",
+      "name": "Rule 184",
+      "description": "A minimal traffic-flow model: cars and empty cells move like a one-dimensional road.",
+      "config": {"rule": 184, "width": 384, "init": "random", "density": 0.3, "wrap": false, "seed": 184},
+      "expected": "Traffic jams drift backwards while individual cars move forwards."
+    },
+    {
+      "id": "eca-22",
+      "name": "Rule 22",
+      "description": "A fractal-edged rule with a distinctive triangular symmetry.",
+      "config": {"rule": 22, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 22},
+      "expected": "A widening fractal triangle with small isolated branches."
+    },
+    {
+      "id": "eca-45",
+      "name": "Rule 45",
+      "description": "Another Sierpinski relative with a shifted lattice.",
+      "config": {"rule": 45, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 45},
+      "expected": "A dense gasket leaning to one side."
+    },
+    {
+      "id": "eca-60",
+      "name": "Rule 60",
+      "description": "XOR-based evolution producing nested triangular structure.",
+      "config": {"rule": 60, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 60},
+      "expected": "A crisp, self-similar triangular pattern."
+    },
+    {
+      "id": "eca-73",
+      "name": "Rule 73",
+      "description": "A sparse fractal rule with thin propagating edges.",
+      "config": {"rule": 73, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 73},
+      "expected": "Thin diagonal filaments around an empty interior."
+    },
+    {
+      "id": "eca-105",
+      "name": "Rule 105",
+      "description": "A dense fractal lattice with strong left-right asymmetry.",
+      "config": {"rule": 105, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 105},
+      "expected": "An asymmetric lattice expanding to one side."
+    },
+    {
+      "id": "eca-150",
+      "name": "Rule 150",
+      "description": "Three-neighbour XOR: a compact, symmetric fractal.",
+      "config": {"rule": 150, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 150},
+      "expected": "A symmetric Sierpinski-like pattern with a solid central spine."
+    },
+    {
+      "id": "eca-250",
+      "name": "Rule 250",
+      "description": "Every neighbourhood containing at least one live cell becomes live.",
+      "config": {"rule": 250, "width": 384, "init": "single", "density": 0.5, "wrap": false, "seed": 250},
+      "expected": "Two diagonal rays expanding forever; trivial but illuminating."
+    }
+  ],
+  "reaction_diffusion": [
+    {
+      "id": "rd-coral",
+      "name": "Coral Growth",
+      "description": "Feed 0.0545, kill 0.062 - the classic branching coral regime.",
+      "config": {"width": 192, "height": 192, "feed": 0.0545, "kill": 0.062, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 2024},
+      "expected": "Self-similar branches that thicken and compete for space."
+    },
+    {
+      "id": "rd-mitosis",
+      "name": "Mitosis",
+      "description": "Feed 0.0367, kill 0.0649 - drops divide like cells.",
+      "config": {"width": 192, "height": 192, "feed": 0.0367, "kill": 0.0649, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 7},
+      "expected": "Round spots that periodically split into two, over and over."
+    },
+    {
+      "id": "rd-worms",
+      "name": "Worms",
+      "description": "Feed 0.078, kill 0.061 - long, mobile filaments.",
+      "config": {"width": 192, "height": 192, "feed": 0.078, "kill": 0.061, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 11},
+      "expected": "Elongated worms that crawl, bend and collide."
+    },
+    {
+      "id": "rd-maze",
+      "name": "Labyrinth",
+      "description": "Feed 0.029, kill 0.057 - stripes that lock into a maze.",
+      "config": {"width": 192, "height": 192, "feed": 0.029, "kill": 0.057, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 3},
+      "expected": "A slowly coarsening labyrinth of stripes covering the field."
+    },
+    {
+      "id": "rd-spots",
+      "name": "Spots",
+      "description": "Feed 0.035, kill 0.065 - stationary dots.",
+      "config": {"width": 192, "height": 192, "feed": 0.035, "kill": 0.065, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 5},
+      "expected": "Isolated spots that split and settle into a hexagonal-ish array."
+    },
+    {
+      "id": "rd-uskate",
+      "name": "U-Skate",
+      "description": "Feed 0.062, kill 0.0609 - travelling wave pieces that look like skates.",
+      "config": {"width": 192, "height": 192, "feed": 0.062, "kill": 0.0609, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "center", "seed": 2},
+      "expected": "A few persistent, asymmetrical wave objects moving across the field."
+    },
+    {
+      "id": "rd-bubbles",
+      "name": "Bubbles",
+      "description": "Feed 0.098, kill 0.057 - thin films around empty holes.",
+      "config": {"width": 192, "height": 192, "feed": 0.098, "kill": 0.057, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "noise", "seed": 17},
+      "expected": "A froth of expanding and merging bubbles."
+    },
+    {
+      "id": "rd-fingerprint",
+      "name": "Fingerprints",
+      "description": "Feed 0.037, kill 0.060 - tightly packed parallel ridges.",
+      "config": {"width": 192, "height": 192, "feed": 0.037, "kill": 0.06, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "blobs", "seed": 23},
+      "expected": "Fine ridges that rearrange slowly into fingerprint whorls."
+    }
+  ],
+  "boids": [
+    {
+      "id": "boids-murmuration",
+      "name": "Murmuration",
+      "description": "Balanced separation, alignment and cohesion in a 420-agent flock.",
+      "config": {"count": 420, "perception": 0.085, "separation": 1.5, "alignment": 1.4, "cohesion": 1.0, "max_speed": 0.0032, "predator": false, "obstacles": 0, "wrap": true, "seed": 11},
+      "expected": "A strongly polarised flock that wheels and stretches as one body."
+    },
+    {
+      "id": "boids-school",
+      "name": "Tight School",
+      "description": "Strong alignment and a wide perception radius.",
+      "config": {"count": 500, "perception": 0.12, "separation": 1.0, "alignment": 2.4, "cohesion": 1.4, "max_speed": 0.003, "predator": false, "obstacles": 0, "wrap": true, "seed": 4},
+      "expected": "A compact, fast-turning school with very high polarisation."
+    },
+    {
+      "id": "boids-loose",
+      "name": "Loose Swarm",
+      "description": "Separation dominates; alignment is weak.",
+      "config": {"count": 420, "perception": 0.09, "separation": 2.2, "alignment": 0.3, "cohesion": 0.25, "max_speed": 0.0032, "predator": false, "obstacles": 0, "wrap": true, "seed": 8},
+      "expected": "A drifting cloud of individuals rather than a coherent flock."
+    },
+    {
+      "id": "boids-predator",
+      "name": "Predator",
+      "description": "One agent hunts the flock; the others flee it.",
+      "config": {"count": 500, "perception": 0.095, "separation": 1.5, "alignment": 1.5, "cohesion": 1.1, "max_speed": 0.0034, "predator": true, "obstacles": 0, "wrap": true, "seed": 21},
+      "expected": "A visible bubble of empty space around the predator and a dense, fast-moving flock."
+    },
+    {
+      "id": "boids-obstacles",
+      "name": "Obstacle Course",
+      "description": "Three fixed obstacles split and rejoin the flock.",
+      "config": {"count": 420, "perception": 0.09, "separation": 1.4, "alignment": 1.5, "cohesion": 1.0, "max_speed": 0.0032, "predator": false, "obstacles": 3, "wrap": true, "seed": 14},
+      "expected": "The flock deforms around each obstacle, then re-forms on the far side."
+    },
+    {
+      "id": "boids-boxed",
+      "name": "Boxed Flock",
+      "description": "No wrap-around; soft walls keep the flock on screen.",
+      "config": {"count": 380, "perception": 0.1, "separation": 1.6, "alignment": 1.5, "cohesion": 1.2, "max_speed": 0.003, "predator": false, "obstacles": 0, "wrap": false, "seed": 33},
+      "expected": "The flock turns away from the walls, staying in a bounded region."
+    }
+  ],
+  "lorenz": [
+    {
+      "id": "lorenz-classic",
+      "name": "Classic Butterfly",
+      "description": "Lorenz's original parameters: sigma 10, rho 28, beta 8/3.",
+      "config": {"sigma": 10.0, "rho": 28.0, "beta": 2.6667, "dt": 0.005, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "expected": "The two-lobed butterfly with unpredictable wing switches."
+    },
+    {
+      "id": "lorenz-stable",
+      "name": "Stable Equilibrium",
+      "description": "Rho 14: below the chaotic threshold the system spirals into a fixed point.",
+      "config": {"sigma": 10.0, "rho": 14.0, "beta": 2.6667, "dt": 0.005, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "expected": "The trajectory spirals inward and stops changing: no chaos here."
+    },
+    {
+      "id": "lorenz-knot",
+      "name": "Tight Knot",
+      "description": "Rho 99.96 produces a compact, knotted periodic orbit.",
+      "config": {"sigma": 10.0, "rho": 99.96, "beta": 2.6667, "dt": 0.004, "x0": 0.1, "y0": 0.0, "z0": 0.0},
+      "expected": "A closed loop traced repeatedly rather than a filling attractor."
+    },
+    {
+      "id": "lorenz-wide",
+      "name": "Wide Wings",
+      "description": "Rho 40 stretches the attractor into broader lobes.",
+      "config": {"sigma": 10.0, "rho": 40.0, "beta": 2.6667, "dt": 0.005, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "expected": "A wider butterfly with more time spent in transit between wings."
+    },
+    {
+      "id": "lorenz-bloom",
+      "name": "Chaotic Bloom",
+      "description": "Sigma 16, rho 45.92, beta 4: a denser, rounder attractor.",
+      "config": {"sigma": 16.0, "rho": 45.92, "beta": 4.0, "dt": 0.004, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "expected": "A fuller, faster-churning volume with strong sensitivity."
+    },
+    {
+      "id": "lorenz-window",
+      "name": "Periodic Window",
+      "description": "Rho 160: chaotic parameters give way to a periodic orbit.",
+      "config": {"sigma": 10.0, "rho": 160.0, "beta": 2.6667, "dt": 0.003, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "expected": "A large closed orbit that revisits the same path instead of diverging."
+    }
+  ],
+  "mandelbrot": [
+    {
+      "id": "mandelbrot-full",
+      "name": "The Full Set",
+      "description": "The whole Mandelbrot set at 420 iterations.",
+      "config": {"mode": "mandelbrot", "center_x": -0.6, "center_y": 0.0, "span": 3.0, "max_iter": 420, "julia_x": -0.8, "julia_y": 0.156},
+      "expected": "The familiar cardioid, its bulb and the antenna along the real axis."
+    },
+    {
+      "id": "mandelbrot-seahorse",
+      "name": "Seahorse Valley",
+      "description": "A deep zoom between the main cardioid and the period-2 bulb.",
+      "config": {"mode": "mandelbrot", "center_x": -0.743643887, "center_y": 0.131825904, "span": 0.0018, "max_iter": 1100, "julia_x": -0.8, "julia_y": 0.156},
+      "expected": "Spiralling seahorse shapes and miniature copies of the whole set."
+    },
+    {
+      "id": "mandelbrot-elephant",
+      "name": "Elephant Valley",
+      "description": "The valley near 0.282 + 0.01i, full of trunk-like spirals.",
+      "config": {"mode": "mandelbrot", "center_x": 0.282, "center_y": 0.01, "span": 0.03, "max_iter": 700, "julia_x": -0.8, "julia_y": 0.156},
+      "expected": "Elephant-trunk spirals with a lattice of smaller features."
+    },
+    {
+      "id": "mandelbrot-mini",
+      "name": "Mini Mandelbrot",
+      "description": "A tiny, nearly complete copy of the set deep on the antenna.",
+      "config": {"mode": "mandelbrot", "center_x": -1.7493, "center_y": 0.0, "span": 0.0015, "max_iter": 1400, "julia_x": -0.8, "julia_y": 0.156},
+      "expected": "A miniature cardioid with its own bulbs, surrounded by filigree."
+    },
+    {
+      "id": "julia-rabbit",
+      "name": "Douady Rabbit",
+      "description": "The Julia set for c = -0.8 + 0.156i, with three connected ears.",
+      "config": {"mode": "julia", "center_x": 0.0, "center_y": 0.0, "span": 3.0, "max_iter": 600, "julia_x": -0.8, "julia_y": 0.156},
+      "expected": "Three-lobed, connected rabbit silhouette."
+    },
+    {
+      "id": "julia-dendrite",
+      "name": "Dendrite",
+      "description": "The Julia set for c = i: a branching, tree-like dust.",
+      "config": {"mode": "julia", "center_x": 0.0, "center_y": 0.0, "span": 3.2, "max_iter": 500, "julia_x": 0.0, "julia_y": 1.0},
+      "expected": "A connected, filamentary dendrite with no interior area."
+    }
+  ],
+  "lab_demos": [
+    {
+      "id": "lab-rpentomino",
+      "name": "One cell changes everything",
+      "description": "Two R-pentomino soups, identical except for a single flipped cell.",
+      "experiment": "life",
+      "config": {"width": 140, "height": 140, "wrap": true, "pattern": "r_pentomino", "density": 0.34, "seed": 1},
+      "epsilon": 0.0,
+      "note": "Entire structures are born or lost from a one-cell difference. Watch the difference map, not just the two boards."
+    },
+    {
+      "id": "lab-rule30",
+      "name": "Rule 30 divergence",
+      "description": "Two rule 30 rows seeded with a single flipped cell.",
+      "experiment": "eca",
+      "config": {"rule": 30, "width": 320, "init": "single", "density": 0.5, "wrap": false, "seed": 7},
+      "epsilon": 0.0,
+      "note": "The left edge stays regular for a long time while the interior decorrelates within a few dozen rows."
+    },
+    {
+      "id": "lab-rd",
+      "name": "Two chemical drops",
+      "description": "A 0.002 concentration difference in one pixel of a reaction-diffusion field.",
+      "experiment": "reaction_diffusion",
+      "config": {"width": 160, "height": 160, "feed": 0.0545, "kill": 0.062, "dA": 1.0, "dB": 0.5, "dt": 1.0, "seed_mode": "center", "seed": 3},
+      "epsilon": 0.002,
+      "note": "Same equations, same parameters. The tiny difference changes which branches win the competition for space."
+    },
+    {
+      "id": "lab-lorenz",
+      "name": "A millionth apart",
+      "description": "Two Lorenz trajectories separated by 1e-6 in x.",
+      "experiment": "lorenz",
+      "config": {"sigma": 10, "rho": 28, "beta": 2.6667, "dt": 0.005, "x0": 1.0, "y0": 1.0, "z0": 1.05},
+      "epsilon": 1e-06,
+      "note": "The separation grows exponentially until the trajectories visit opposite wings. This is the butterfly effect itself."
+    },
+    {
+      "id": "lab-boids",
+      "name": "Twin flocks",
+      "description": "Two flocks differing by one agent's velocity of 4e-4.",
+      "experiment": "boids",
+      "config": {"count": 380, "perception": 0.09, "separation": 1.5, "alignment": 1.4, "cohesion": 1.0, "max_speed": 0.0032, "predator": false, "obstacles": 0, "wrap": true, "seed": 11},
+      "epsilon": 0.0004,
+      "note": "The flock's global path changes, yet it stays a flock: divergence in position does not mean divergence in behaviour."
+    },
+    {
+      "id": "lab-stable",
+      "name": "Stable by design",
+      "description": "Two Langton ants offset by one cell, both on a large empty plane.",
+      "experiment": "langtons_ant",
+      "config": {"width": 220, "height": 220, "ants": 1, "wrap": true, "initial": "empty", "density": 0.12, "seed": 9},
+      "epsilon": 1.0,
+      "note": "Both ants converge to the same highway family. Sensitivity is a property of the system, not a universal law."
+    }
+  ]
+}

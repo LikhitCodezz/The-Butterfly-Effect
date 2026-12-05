@@ -1,0 +1,15 @@
+* text=auto
+
+# Scripts keep platform-native line endings.
+*.sh    text eol=lf
+*.bat   text eol=crlf
+*.py    text eol=lf
+
+# Binary assets
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.woff2 binary
+*.npz   binary
+*.db    binary

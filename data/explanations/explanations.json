@@ -1,0 +1,956 @@
+{
+  "glossary": [
+    {
+      "term": "Emergence",
+      "simple": "A pattern or behaviour of the whole that none of the parts contains or plans.",
+      "analogy": "A flock has a direction even though no bird carries the flock's direction.",
+      "deeper": "Local interactions repeatedly produce a global structure. Emergence is a description of scale, not a mysterious extra force.",
+      "math": "No single equation defines emergence. It is identified by comparing the local update rule with the collective invariant or pattern it produces.",
+      "definition": "A global pattern or behaviour produced by local interactions between simple parts, without any part containing a plan for the whole.",
+      "experiments": [
+        "life",
+        "boids"
+      ]
+    },
+    {
+      "term": "Complexity",
+      "simple": "A property of a system with many interacting parts whose collective behaviour is hard to compress into a short description.",
+      "analogy": "A city is complex; a pile of identical bricks is merely large.",
+      "deeper": "Complexity is not the same as randomness or size. A system can be complicated but predictable, or simple but computationally irreducible.",
+      "math": "There is no single universal complexity measure. Reported metrics here are named specifically: Shannon entropy, population, Lyapunov estimates, or fractal dimension.",
+      "definition": "A property of a system with many interacting parts whose collective behaviour is hard to compress into a short description.",
+      "experiments": []
+    },
+    {
+      "term": "Chaos",
+      "simple": "Sensitive dependence on initial conditions in a bounded deterministic system.",
+      "analogy": "Two nearly identical weather systems can end up in different places without either one being random.",
+      "deeper": "Nearby trajectories separate exponentially on average. Chaos requires determinism and boundedness; unbounded growth is not chaos.",
+      "math": "A positive Lyapunov exponent λ > 0 indicates exponential separation. The Lorenz system is chaotic at the classic parameters.",
+      "definition": "Sensitive dependence on initial conditions in a bounded, deterministic system. Nearby trajectories separate exponentially, so long-term prediction becomes impossible in practice.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Determinism",
+      "simple": "The future is fixed completely by the present state and the rules.",
+      "analogy": "A clock's next tick is fixed by its mechanism, even if you cannot see the gears.",
+      "deeper": "Determinism does not mean predictability. A deterministic system can amplify measurement error until long-term prediction is impractical.",
+      "math": "A deterministic map satisfies x_{t+1} = F(x_t) with no random term. The same x_0 and F always produce the same orbit.",
+      "definition": "A system whose future is completely fixed by its current state and rules. Determinism does not imply predictability: chaotic deterministic systems amplify tiny uncertainties.",
+      "experiments": [
+        "life",
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Randomness",
+      "simple": "A lack of deterministic predictability, or a modelled source of unpredictable variation.",
+      "analogy": "Rolling dice is random to you even though the physics is deterministic.",
+      "deeper": "This app uses pseudo-random number generators with recorded seeds. The starting state is reproducible; the simulations themselves have no hidden dice.",
+      "math": "A seeded PRNG produces a reproducible sequence from an initial seed. It is not true entropy and must not be described as physical randomness.",
+      "definition": "A lack of deterministic predictability, or a modelled source of unpredictable variation.",
+      "experiments": []
+    },
+    {
+      "term": "Entropy",
+      "simple": "A measure of how spread out or uncertain a distribution is.",
+      "analogy": "A shuffled deck has higher entropy than a sorted one if you care about order.",
+      "deeper": "Shannon entropy measures average uncertainty over categories. It is not a universal measure of visual complexity or beauty.",
+      "math": "H = −Σ p_i log₂ p_i. Values are normalised to 0..1 by dividing by log₂ n where the interface says so.",
+      "definition": "A measure of how spread out a distribution is. Here it quantifies how varied the cell values or local neighbourhoods are, normalised to 0..1.",
+      "experiments": [
+        "life",
+        "brians_brain"
+      ]
+    },
+    {
+      "term": "Attractor",
+      "simple": "A state or set of states a system tends toward over time.",
+      "analogy": "A marble rolling in a bowl ends up near the bottom, regardless of where it started.",
+      "deeper": "An attractor can be a fixed point, a periodic loop, or a strange fractal set. Being attracted does not mean the path is simple.",
+      "math": "The Lorenz attractor is a bounded fractal set with Hausdorff dimension about 2.06; trajectories approach it without repeating.",
+      "definition": "The set of states a dynamical system approaches over time. It can be a fixed point, a closed loop, or a fractal 'strange' attractor.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Cellular automaton",
+      "simple": "A grid of cells updated at the same time by a rule that looks only at nearby cells.",
+      "analogy": "A neighbourhood where every house follows the same local rule at the same moment.",
+      "deeper": "The rule is local and identical everywhere. Global patterns arise from repeated synchronous updates, with no central controller.",
+      "math": "A CA is a map on state space: a^{t+1} = F(a^t), where F is local and applied simultaneously.",
+      "definition": "A grid of cells, each with a finite set of states, updated simultaneously according to a rule that only looks at nearby cells.",
+      "experiments": [
+        "life",
+        "brians_brain",
+        "eca"
+      ]
+    },
+    {
+      "term": "Initial conditions",
+      "simple": "The exact state a system starts from.",
+      "analogy": "The starting arrangement of pieces before a game begins.",
+      "deeper": "In chaotic systems, tiny differences in initial conditions can grow to dominate the outcome. In stable systems they may wash out.",
+      "math": "The initial state x_0. Sensitivity is measured by how ||x_t − x'_t|| grows from a small ||x_0 − x'_0||.",
+      "definition": "The exact state a simulation starts from. In chaotic systems, arbitrarily small differences in initial conditions grow to dominate the outcome.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Sensitivity to initial conditions",
+      "simple": "How strongly a system amplifies a small difference in starting state.",
+      "analogy": "Two identical recipes with a grain of salt difference can taste very different if the reaction is unstable.",
+      "deeper": "Sensitivity is a property of the dynamics, not of the observer. It can coexist with stable statistical averages.",
+      "math": "Often quantified by a finite-time Lyapunov exponent λ ≈ (1/T) Σ log(d_k/d_0).",
+      "definition": "How quickly two nearby starting states diverge under the same rules. Measured here as a finite-time Lyapunov estimate and as a divergence curve.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Diffusion",
+      "simple": "The net spreading of a substance from high concentration to low concentration.",
+      "analogy": "A drop of ink slowly spreading through still water.",
+      "deeper": "In these models diffusion is a local averaging process. On its own it smooths; combined with reaction it can create patterns.",
+      "math": "Modeled by a Laplacian term D∇²C. The nine-point stencil approximates the local average minus the centre value.",
+      "definition": "The net movement of a substance from high to low concentration, modelled here by the Laplacian operator on a grid.",
+      "experiments": [
+        "reaction_diffusion"
+      ]
+    },
+    {
+      "term": "Reaction",
+      "simple": "A local process in which substances transform or consume one another.",
+      "analogy": "Two chemicals meeting and producing a new compound.",
+      "deeper": "Reaction supplies nonlinearity. Without it, diffusion alone would erase differences.",
+      "math": "In Gray-Scott, A + 2B → 3B, modelled by the terms −AB² and +AB².",
+      "definition": "A local process in which substances transform or consume one another.",
+      "experiments": [
+        "reaction_diffusion"
+      ]
+    },
+    {
+      "term": "Population",
+      "simple": "The number of cells or agents currently present.",
+      "analogy": "The number of people currently in a city.",
+      "deeper": "Population is a count, not a density unless it is divided by area. It can hide spatial structure.",
+      "math": "P(t) = Σ_i a_i(t) for a binary lattice, or the number of agents for Boids.",
+      "definition": "The number of cells or agents currently present.",
+      "experiments": [
+        "life",
+        "boids"
+      ]
+    },
+    {
+      "term": "Velocity",
+      "simple": "A vector describing speed and direction.",
+      "analogy": "A car's speedometer gives speed; its heading gives direction. Together they are velocity.",
+      "deeper": "Velocity is a vector, so two opposite velocities can cancel even when both speeds are large.",
+      "math": "v = dp/dt. In Boids, velocities are updated by steering forces and clamped to a maximum speed.",
+      "definition": "A vector describing speed and direction.",
+      "experiments": [
+        "boids"
+      ]
+    },
+    {
+      "term": "Acceleration",
+      "simple": "The rate at which velocity changes.",
+      "analogy": "Pressing a car's accelerator changes speed; turning changes direction. Both are acceleration.",
+      "deeper": "In these models steering is an acceleration-like change to velocity, not an instantaneous teleport.",
+      "math": "a = dv/dt. Boids applies weighted steering terms as velocity increments per step.",
+      "definition": "The rate at which velocity changes.",
+      "experiments": [
+        "boids"
+      ]
+    },
+    {
+      "term": "Fractal",
+      "simple": "A shape with structure at many scales, often with a non-integer dimension.",
+      "analogy": "A fern whose leaflets repeat the shape of the whole frond.",
+      "deeper": "Self-similarity can be exact or statistical. A fractal boundary can be infinitely detailed while enclosing finite area.",
+      "math": "The Mandelbrot boundary has Hausdorff dimension 2 and zero area; the Lorenz attractor has dimension about 2.06.",
+      "definition": "A shape with structure at many scales, often with a non-integer dimension.",
+      "experiments": [
+        "mandelbrot"
+      ]
+    },
+    {
+      "term": "Iteration",
+      "simple": "Repeating the same operation on the result of the previous step.",
+      "analogy": "Folding a piece of paper, then folding the result again.",
+      "deeper": "Iteration is the engine of fractals and chaotic maps. Small differences can be amplified at each repetition.",
+      "math": "x_{n+1} = f(x_n). The Mandelbrot iteration is z_{n+1} = z_n² + c.",
+      "definition": "Repeating the same operation on the result of the previous step.",
+      "experiments": [
+        "mandelbrot"
+      ]
+    },
+    {
+      "term": "Neighbourhood",
+      "simple": "The set of nearby cells or agents a rule is allowed to see.",
+      "analogy": "The houses on your street, not the whole city.",
+      "deeper": "The neighbourhood defines locality. Changing its shape or radius changes what information can influence a cell.",
+      "math": "For Life, the Moore neighbourhood is the eight surrounding cells. For ECA, it is the cell and its two immediate neighbours.",
+      "definition": "The set of nearby cells or agents a rule is allowed to see.",
+      "experiments": [
+        "life",
+        "eca"
+      ]
+    },
+    {
+      "term": "State",
+      "simple": "The complete information needed to determine the next step.",
+      "analogy": "The current board position in a game.",
+      "deeper": "If the state is complete, the future needs no additional history. Different systems have different state sizes.",
+      "math": "For a cellular automaton, the state is the whole grid. For Lorenz, it is the triple (x, y, z).",
+      "definition": "The complete information needed to determine the next step.",
+      "experiments": []
+    },
+    {
+      "term": "Generation",
+      "simple": "One synchronous update of a simulation.",
+      "analogy": "One turn in a board game.",
+      "deeper": "A generation is a step count, not necessarily a fixed amount of physical time. Different experiments use different units.",
+      "math": "t → t+1 after applying the update rule to every cell or agent.",
+      "definition": "One synchronous update of a simulation.",
+      "experiments": []
+    },
+    {
+      "term": "Numerical integration",
+      "simple": "Approximating a continuous equation by small discrete steps.",
+      "analogy": "Filming a smooth journey as a sequence of frames.",
+      "deeper": "Smaller steps usually improve accuracy but cost more computation. A step that is too large can make the approximation unstable.",
+      "math": "Lorenz uses classical RK4. Reaction-diffusion uses explicit Euler with a nine-point Laplacian.",
+      "definition": "Approximating a continuous equation by small discrete steps.",
+      "experiments": [
+        "lorenz",
+        "reaction_diffusion"
+      ]
+    },
+    {
+      "term": "Phase space",
+      "simple": "An abstract space whose coordinates are the variables needed to describe a system.",
+      "analogy": "A map where every possible weather state is a point.",
+      "deeper": "A trajectory in phase space shows the system's entire history at once. Attractors live in this space.",
+      "math": "Lorenz phase space is three-dimensional with coordinates (x, y, z).",
+      "definition": "An abstract space whose coordinates are the variables needed to describe a system.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Divergence",
+      "simple": "The growing difference between two initially similar states.",
+      "analogy": "Two friends starting a step apart and slowly walking in different directions.",
+      "deeper": "Divergence is measured relative to the system's own state representation. It is not a causal map unless ancestry is tracked.",
+      "math": "Boids uses mean displacement, grids use differing-cell fraction, Lorenz uses Euclidean phase-space distance.",
+      "definition": "The growing difference between two initially similar states.",
+      "experiments": [
+        "lorenz"
+      ]
+    },
+    {
+      "term": "Equilibrium",
+      "simple": "A state that does not change when the rules are applied.",
+      "analogy": "A ball resting at the bottom of a bowl.",
+      "deeper": "An equilibrium can be stable (returns after a nudge), unstable (moves away), or neutral. A uniform reaction-diffusion field is an equilibrium.",
+      "math": "Fixed point x* satisfies F(x*) = x*. Stability is determined by the Jacobian's eigenvalues.",
+      "definition": "A state that does not change when the rules are applied.",
+      "experiments": []
+    },
+    {
+      "term": "Stability",
+      "simple": "The tendency of a system to return to a state after a small disturbance.",
+      "analogy": "A bowl returns a marble to the bottom; a pencil balanced on its tip does not.",
+      "deeper": "Stability is local and can depend on the size of the disturbance. A system can be stable in some directions and unstable in others.",
+      "math": "Linear stability uses the eigenvalues of the Jacobian at a fixed point. Positive real parts indicate instability.",
+      "definition": "The tendency of a system to return to a state after a small disturbance.",
+      "experiments": []
+    },
+    {
+      "term": "Methuselah",
+      "definition": "A small Life pattern that stays active for an unusually long time before stabilising or vanishing."
+    },
+    {
+      "term": "Glider",
+      "definition": "A Life pattern that translates across the grid, returning to its own shape after four generations."
+    },
+    {
+      "term": "Reaction-diffusion",
+      "definition": "A pair of coupled partial differential equations in which chemicals diffuse and react. Alan Turing showed such systems can spontaneously break symmetry and form patterns."
+    },
+    {
+      "term": "Boid",
+      "definition": "A simulated flocking agent following separation, alignment and cohesion rules. The term comes from 'bird-oid'."
+    },
+    {
+      "term": "Lyapunov exponent",
+      "definition": "The average exponential rate at which nearby trajectories separate. Positive values indicate chaos; negative values indicate convergence."
+    },
+    {
+      "term": "Escape-time fractal",
+      "definition": "A fractal defined by how many iterations it takes for a starting value to exceed a bound, such as the Mandelbrot set."
+    },
+    {
+      "term": "Turing pattern",
+      "definition": "A spatially periodic pattern arising from diffusion-driven instability in a reaction-diffusion system, named after Alan Turing's 1952 paper."
+    }
+  ],
+  "experiments": {
+    "life": {
+      "intuitive": "Each square is either alive or dead. Every generation, each square counts how many of its eight neighbours are alive. A living square with two or three living neighbours survives; a dead square with exactly three living neighbours is born; everything else dies or stays empty.\n\nThat is the entire rule set. Yet the screen fills with things that look designed: shapes that glide, shapes that pulse, and structures that build other structures. Nothing is being designed. The patterns are consequences of counting.",
+      "how": "The update is simultaneous: every cell decides using the previous generation only. No cell knows about the shape it is part of.\n\nWith toroidal edges, the grid behaves like the surface of a doughnut, so gliders leaving one side reappear on the other. With walls, patterns crash into the boundary and leave debris.\n\nThe population graph is the quickest diagnostic. A flat line means the world has frozen into still lifes. A repeating sawtooth means an oscillator dominates. Sudden drops are collisions; slow growth usually means a glider gun or an expanding mess.\n\nTry the R-pentomino and watch the population for a thousand generations: five cells produce a long, violent transient. Then try Diehard and watch it disappear completely at about generation 130.",
+      "math": "Let $a_{i,j}^{t} \\in \\{0,1\\}$ and let $n_{i,j}^{t}$ be the sum of the eight neighbours.\n\nThe update rule is:\n\n$a^{t+1}_{i,j} = 1$ if $n^{t}_{i,j} = 3$, or if $a^{t}_{i,j} = 1$ and $n^{t}_{i,j} = 2$; otherwise $0$.\n\nThis is an outer-totalistic rule because the next state depends only on a cell's own state and the total number of live neighbours, not their arrangement. Conway's rule is written B3/S23 in the standard notation.\n\nImplementation: the neighbour count is a sum of eight shifted copies of the array. With wrap-around the array is padded cyclically; with walls it is padded with zeros. The whole update is vectorised with NumPy, so a 168x168 world costs about a quarter of a millisecond per generation on a modern laptop.\n\nInteresting quantities:\n\n- Population $P(t) = \\sum a_{i,j}^{t}$\n- Activity $A(t) = \\frac{1}{N}\\,\\#\\{(i,j): a^{t+1}_{i,j} \\ne a^{t}_{i,j}\\}$\n- Neighbourhood entropy: Shannon entropy of the 512 possible 3x3 patterns, normalised to 0..1.",
+      "facts": [
+        "Conway's Game of Life was published by Martin Gardner in Scientific American in October 1970.",
+        "The Gosper glider gun was the first known finite pattern with unbounded growth.",
+        "Life is Turing-complete: logic gates and universal computers have been built inside it."
+      ],
+      "simple": "Imagine a city of square houses. Each house can be occupied or empty. Every turn, a house looks only at the eight houses touching it, counts how many are occupied, and follows four simple rules: a lonely or crowded house empties, a comfortable occupied house stays, and an empty house with exactly three occupied neighbours becomes occupied.\n\nNobody plans the city. Yet gliders cross it, clocks tick in place, and structures build other structures. The movement is an illusion made by a pattern being copied one square at a time; no individual cell travels.",
+      "what": "Each step, every cell reads the previous generation at the same moment. There is no leader, no cell that remembers the shape it belongs to, and no overall blueprint. A glider is a process: its cells die and are replaced while the same five-cell shape reappears one step diagonally away.",
+      "why": "Life is the clearest small example of emergence. Local counting rules produce objects that behave like machines. Because the rules are deterministic, the same starting board and boundaries always give the same history.",
+      "try_text": "Open the Glider preset, then step one generation at a time. Mark the five live cells, advance four steps, and find the same shape shifted diagonally. Then try the R-pentomino and watch how long five cells can keep the board busy.",
+      "notice": "A glider looks like motion, but every cell that was alive at the start has died by the time the shape arrives somewhere else. What persists is the pattern, not the material.",
+      "related": [
+        "brians_brain",
+        "eca"
+      ],
+      "glossary_terms": [
+        "Emergence",
+        "Cellular automaton",
+        "Determinism",
+        "Neighbourhood",
+        "State",
+        "Generation"
+      ],
+      "guided_steps": [
+        {
+          "title": "Start with a living board",
+          "body": "This is a random soup. Do not try to follow one cell yet. Watch the population instead: it tells you whether the world is growing, settling or tearing itself apart.",
+          "action": null
+        },
+        {
+          "title": "Meet a traveller",
+          "body": "Load the Glider. It is five cells, yet after four generations the same shape has moved one square diagonally. Step slowly and compare the cells, not the outline.",
+          "action": {
+            "preset": "life-glider"
+          }
+        },
+        {
+          "title": "Watch a clock",
+          "body": "The Pulsar is a large oscillator: it returns to its starting shape after a fixed period. Nothing oscillates inside the cells; the whole arrangement does.",
+          "action": {
+            "preset": "life-pulsar"
+          }
+        },
+        {
+          "title": "Five cells, a thousand generations",
+          "body": "The R-pentomino is a methuselah. It produces a long, violent transient from almost nothing. This is the gap between a short rule and a long consequence.",
+          "action": {
+            "preset": "life-rpentomino"
+          }
+        }
+      ],
+      "controls": {
+        "width": {
+          "simple": "How many squares fit across the world. A larger board gives patterns more room, but costs more to compute.",
+          "deeper": "Sets the grid width in cells. With wrap enabled, the left and right edges are joined. Changing it restarts the world."
+        },
+        "height": {
+          "simple": "How many squares fit from top to bottom.",
+          "deeper": "Sets the grid height in cells. Together with width it defines the torus or walled rectangle."
+        },
+        "wrap": {
+          "simple": "When on, a pattern leaving one edge reappears on the opposite edge, as if the board were the surface of a doughnut.",
+          "deeper": "Selects toroidal rather than zero-padded boundaries. Toroidal edges preserve gliders indefinitely; walls eventually collide with patterns."
+        },
+        "density": {
+          "simple": "How full the starting random soup is. Around one third alive tends to stay interesting longest.",
+          "deeper": "Probability that a cell starts alive in the random-soup seed. It controls the initial phase of the automaton."
+        },
+        "seed": {
+          "simple": "A number that reproduces the same starting soup. Change it for a different world without changing anything else.",
+          "deeper": "Deterministically seeds the initial state. It does not introduce randomness during the run."
+        }
+      }
+    },
+    "brians_brain": {
+      "intuitive": "Every cell is in one of three states: ready, firing, or recovering. A ready cell fires only when exactly two of its neighbours are firing. A firing cell always becomes recovering. A recovering cell always becomes ready again.\n\nBecause a cell cannot fire again until it has recovered, activity travels as a wave instead of exploding. The dark trails behind each wave are the recovering cells that just fired.",
+      "how": "The refractory state is the key. Without it, a single spark would oscillate forever between a cell and its neighbours. With it, a wave front moves outward, and when two fronts collide they annihilate or form complex interference patterns.\n\nThe initial density strongly determines the result. Very low densities give isolated pulses that die; moderate densities give long-lived wave fields; high densities give a bright, crowded lattice.\n\nThis is a good first example of an excitable medium. Heart tissue, forest-fire models and some chemical oscillators share the same three-state logic.",
+      "math": "States: $0$ ready, $1$ firing, $2$ refractory.\n\nTransitions at each step:\n\n- $2 \\to 0$\n- $1 \\to 2$\n- $0 \\to 1$ iff exactly two of the eight neighbours equal $1$\n- all other cells keep state $0$\n\nFormally, with $F^{t}_{i,j} = [a^{t}_{i,j} = 1]$:\n\n$a^{t+1}_{i,j} = 2$ if $a^{t}_{i,j}=1$; $1$ if $a^{t}_{i,j}=0$ and $\\sum_{N(i,j)} F^{t} = 2$; else $0$.\n\nThe entropy reported in the observatory is the Shannon entropy of the three-state distribution divided by $\\log_2 3$.",
+      "facts": [
+        "Brian's Brain was invented by Brian Silverman.",
+        "It is an excitable medium: each cell has a refractory period during which it cannot be re-excited.",
+        "Wave fronts in excitable media can form spirals when they are broken."
+      ],
+      "simple": "Imagine a crowd where each person can be resting, excited, or recovering. A resting person becomes excited only when exactly two excited people are next to them. An excited person immediately becomes exhausted. An exhausted person recovers, then can be excited again.\n\nThat short refractory pause turns a single spark into a travelling wave instead of a permanent flicker. It is a mathematical toy, not a model of a real brain.",
+      "what": "The three states are ready (0), firing (1) and refractory (2). Every step, firing becomes refractory, refractory becomes ready, and a ready cell fires when exactly two of its eight neighbours are firing. The refractory state is the memory that prevents immediate re-firing.",
+      "why": "Waves can collide, annihilate and leave scars. The system is an excitable medium: a small push travels through a resting field because each cell has a recovery time. Similar logic appears in heart tissue and some chemical reactions.",
+      "try_text": "Load Lone Pulse to see why one firing cell cannot start a wave: it needs exactly two firing neighbours. Then try Spark Field and watch fronts collide.",
+      "notice": "The bright wave is not a thing moving through the grid. It is a sequence of cells taking turns being excited, with a dark refractory trail behind it.",
+      "related": [
+        "life",
+        "reaction_diffusion"
+      ],
+      "glossary_terms": [
+        "Cellular automaton",
+        "State",
+        "Neighbourhood",
+        "Emergence",
+        "Generation"
+      ],
+      "guided_steps": [
+        {
+          "title": "Three states, not two",
+          "body": "Watch the colours: ready, firing, recovering. The dark trail is not empty space; it is a cell that has just fired and cannot fire again yet.",
+          "action": null
+        },
+        {
+          "title": "A wave needs company",
+          "body": "Load Lone Pulse. A single firing cell has no partner, so the activity dies. A wave needs the right local pattern, not just energy.",
+          "action": {
+            "preset": "brian-lone"
+          }
+        },
+        {
+          "title": "Collide two fronts",
+          "body": "Spark Field gives you many fronts at once. Watch what happens where two waves meet: they do not pass through each other unchanged.",
+          "action": {
+            "preset": "brian-sparks"
+          }
+        }
+      ],
+      "controls": {
+        "width": {
+          "simple": "The width of the world in cells.",
+          "deeper": "Grid width; with wrapping, opposite edges are connected."
+        },
+        "height": {
+          "simple": "The height of the world in cells.",
+          "deeper": "Grid height; defines the board together with width."
+        },
+        "density": {
+          "simple": "How many cells start firing. Very low density gives isolated sparks; moderate density gives waves.",
+          "deeper": "Probability of an initially firing cell in the random seed."
+        },
+        "seed": {
+          "simple": "Reproduces the exact starting pattern.",
+          "deeper": "Seeds the initial random state deterministically."
+        }
+      }
+    },
+    "langtons_ant": {
+      "intuitive": "An ant walks on a grid of white and black squares. On white it turns right, paints the square black then moves forward. On black it turns left, paints the square white then moves forward.\n\nFor roughly ten thousand steps the path looks like random scribble. Then, without warning, it locks into a repeating diagonal highway and keeps building it forever. Two rules produce a structure nobody wrote down.",
+      "how": "The ant's state is its position and heading. The grid is the ant's memory: every square it visits records a bit. With toroidal edges, the ant can never fall off; with walls, a highway eventually hits the boundary.\n\nMultiple ants share the same grid, so each ant's trail becomes part of every other ant's input. This turns a trivial system into an interacting one.\n\nIf you start with noise, the transient changes but the highway still appears. That robustness is part of what makes the ant interesting: the attractor is not fragile.",
+      "math": "Let $c_{i,j} \\in \\{0,1\\}$ be the colour and let the ant have position $(x_t, y_t)$ and heading $\\theta_t \\in \\{0,1,2,3\\}$ (north, east, south, west).\n\n- If $c_{x_t,y_t} = 0$: $\\theta_{t+1} = (\\theta_t + 1) \\bmod 4$, $c \\leftarrow 1$.\n- If $c_{x_t,y_t} = 1$: $\\theta_{t+1} = (\\theta_t - 1) \\bmod 4$, $c \\leftarrow 0$.\n- Then $(x_{t+1}, y_{t+1}) = (x_t, y_t) + \\vec{d}(\\theta_{t+1})$.\n\nThe highway has period 104 steps and translates by $(2,-2)$, so its asymptotic growth is linear: the explored area grows like $\\Theta(t)$ while the trail's width stays bounded.\n\nThe reported 'explored' count is the number of distinct cells the ant has ever visited.",
+      "facts": [
+        "Langton's Ant was introduced by Chris Langton in 1986.",
+        "The highway emerges after about 10,000 steps from an all-white board.",
+        "Whether every starting configuration eventually builds a highway is an open problem."
+      ],
+      "simple": "A tiny ant walks on a chessboard. On a white square it turns right, paints the square black and steps forward. On a black square it turns left, paints the square white and steps forward.\n\nFor thousands of steps it looks like scribble. Then, without being told to, it begins building a repeating diagonal road. Two rules, one memory of colour, and a structure nobody designed.",
+      "what": "The ant's entire state is its position and heading. The board is its memory: each visited square stores one bit. The next move depends only on the colour under the ant and its current direction. The famous highway emerges after roughly ten thousand steps.",
+      "why": "The highway is an attractor: many different starting boards eventually fall into the same organised behaviour. This is a deterministic agent whose environment is changed by its own history.",
+      "try_text": "Load The Highway and let it run for a few thousand steps. Then load Noise World: the transient changes, but watch whether the same diagonal road eventually appears.",
+      "notice": "With two ants, each ant's trail becomes part of the other ant's input. The environment is no longer passive memory; it is a shared message.",
+      "related": [
+        "life",
+        "eca"
+      ],
+      "glossary_terms": [
+        "Determinism",
+        "State",
+        "Emergence",
+        "Attractor",
+        "Stability"
+      ],
+      "guided_steps": [
+        {
+          "title": "Follow the rule, not the ant",
+          "body": "Each step depends only on one colour and one heading. There is no plan and no map. Watch the local decisions, not the growing picture.",
+          "action": null
+        },
+        {
+          "title": "Let the highway appear",
+          "body": "Load The Highway and leave it running. The first ten thousand steps look unstructured. The road is a property of the long run, not of any single move.",
+          "action": {
+            "preset": "ant-highway"
+          }
+        },
+        {
+          "title": "Change the world, not the rule",
+          "body": "Noise World starts with a marked board. The early path is different. Does the final highway still arrive?",
+          "action": {
+            "preset": "ant-noise"
+          }
+        }
+      ],
+      "controls": {
+        "width": {
+          "simple": "The size of the board. A bigger board gives the ant more room before it meets an edge.",
+          "deeper": "Grid width in cells. With wrapping, the ant cannot fall off."
+        },
+        "height": {
+          "simple": "The height of the board.",
+          "deeper": "Grid height in cells."
+        },
+        "ants": {
+          "simple": "How many ants share the board. More ants make the trail itself interactive.",
+          "deeper": "Number of agents. All ants read and write the same colour field."
+        },
+        "wrap": {
+          "simple": "When on, the ant leaving one edge appears on the other.",
+          "deeper": "Toroidal boundary condition for agent movement."
+        },
+        "seed": {
+          "simple": "Reproduces the starting marks on the board.",
+          "deeper": "Seeds the initial board state; the ant rule itself has no randomness."
+        }
+      }
+    },
+    "eca": {
+      "intuitive": "Think of one row of cells. Each cell looks at itself and its two neighbours, a group of three. There are only eight possible patterns of three, so a rule is just a list of eight answers: for each pattern, should the cell below be on or off?\n\nEight yes/no answers can be written as an eight-bit number from 0 to 255. That number is the rule. Rule 30 makes a chaotic triangle; rule 90 makes a perfect Sierpinski gasket; rule 110 is capable of universal computation.",
+      "how": "Start with a single cell and draw each new row underneath the previous one. Time runs downward, so the image is the system's entire history.\n\nDifferent rules produce wildly different texture. Class 1 rules erase everything. Class 2 rules repeat. Class 3 rules look random. Class 4 rules, like 110, sit at the edge of chaos and support travelling structures (gliders) that can carry information.\n\nChange the initial row to see how much of the pattern is caused by the rule and how much by the seed. Rule 90 from a single cell is a clean fractal; from a random row it is a fractal pattern with noise baked in.",
+      "math": "For cells $a_i^t \\in \\{0,1\\}$, define the neighbourhood index\n\n$n = 4a_{i-1}^t + 2a_i^t + a_{i+1}^t \\in \\{0,\\dots,7\\}$.\n\nThe rule number $R \\in \\{0,\\dots,255\\}$ has binary digits $R = \\sum_{n=0}^{7} c_n 2^n$, and the update is\n\n$a_i^{t+1} = c_n$.\n\nFor example, rule 30 is $00011110_2$, so neighbourhood $111$ produces $0$, $110$ produces $0$, $101$ produces $0$, $100$ produces $1$, and so on.\n\nRule 90 is the XOR of the outer neighbours: $a_i^{t+1} = a_{i-1}^t \\oplus a_{i+1}^t$, which is why it draws Pascal's triangle modulo 2.\n\nEntropy in the observatory is computed over the last 64 rows, so it reflects the texture currently on screen rather than the initial row.",
+      "facts": [
+        "There are exactly 256 elementary cellular automata.",
+        "Stephen Wolfram classified them into four behaviour classes in the 1980s.",
+        "Rule 110 was proved Turing-complete by Matthew Cook in 2004."
+      ],
+      "simple": "Imagine a row of lights. Each light looks at itself and its two neighbours: three lights in total. There are only eight possible patterns of three. A rule is simply a list of eight yes-or-no answers telling the middle light below what to do.\n\nRepeat that row after row and the answers become a picture. Change one answer and the entire picture can change character.",
+      "what": "Each new row is one generation. The three-cell neighbourhood is read as a binary number from 0 to 7. The rule number is an eight-bit number whose bit n says what to output for neighbourhood n. Time runs downward, so the image is the complete history.",
+      "why": "All 256 rules use the same tiny format, yet they produce fixed points, repeating stripes, fractal triangles and complex travelling structures. Rule 30 looks random; rule 90 draws a Sierpinski triangle; rule 110 is capable of universal computation.",
+      "try_text": "Compare Rule 30 and Rule 90 from the same single-cell start. Then try Rule 110 and look for small structures that travel through the pattern.",
+      "notice": "The rule number is not an arbitrary label. Write 30 in binary and you are literally reading its eight answers from 000 to 111.",
+      "related": [
+        "life",
+        "langtons_ant"
+      ],
+      "glossary_terms": [
+        "Cellular automaton",
+        "State",
+        "Neighbourhood",
+        "Determinism",
+        "Emergence"
+      ],
+      "guided_steps": [
+        {
+          "title": "Read one neighbourhood",
+          "body": "Find any three adjacent cells. There are only eight possible on/off patterns of three. The rule maps each one to a single bit below.",
+          "action": null
+        },
+        {
+          "title": "A perfect triangle",
+          "body": "Rule 90 from one cell is Pascal's triangle modulo two. It looks designed, but it is only the XOR of the two outer neighbours.",
+          "action": {
+            "preset": "eca-90"
+          }
+        },
+        {
+          "title": "Order without a pattern",
+          "body": "Rule 30 produces a texture that passes many randomness tests while remaining completely deterministic. Compare its local rule with rule 90.",
+          "action": {
+            "preset": "eca-30"
+          }
+        },
+        {
+          "title": "A rule that can compute",
+          "body": "Rule 110 is simple enough to write in one line and powerful enough to be Turing-complete. Look for persistent structures moving through the background.",
+          "action": {
+            "preset": "eca-110"
+          }
+        }
+      ],
+      "controls": {
+        "width": {
+          "simple": "How many lights are in each row.",
+          "deeper": "Number of cells in the one-dimensional lattice."
+        },
+        "rule": {
+          "simple": "Which of the 256 possible answer tables to use. Small changes can produce completely different worlds.",
+          "deeper": "Wolfram code R in 0..255. Bit n of R is the output for neighbourhood index n = 4a_left + 2a_center + a_right."
+        },
+        "init": {
+          "simple": "Whether the first row starts with one light or a random pattern.",
+          "deeper": "Initial row generator: single seed, random, or alternating."
+        },
+        "wrap": {
+          "simple": "When on, the two ends of the row are treated as neighbours.",
+          "deeper": "Selects periodic or zero boundary conditions for the row."
+        },
+        "seed": {
+          "simple": "Reproduces a random starting row.",
+          "deeper": "Seeds the initial row when init is random."
+        }
+      }
+    },
+    "reaction_diffusion": {
+      "intuitive": "Two chemicals spread across a surface. Chemical A is constantly added; chemical B is removed. Where B is present it consumes A and produces more of itself. Because B spreads more slowly than A, a uniform mixture becomes unstable and breaks into spots, stripes or branches.\n\nNothing in the equations says 'coral' or 'worm'. The shapes are what happens when a fast inhibitor and a slow activator chase each other across a surface.",
+      "how": "The two knobs that matter most are the feed rate f and the kill rate k. Move them slightly and the attractor changes qualitatively: spots become stripes, stripes become worms, worms dissolve into chaos.\n\nThe seed is essential. A perfectly uniform field is a fixed point and will never pattern, because there is no symmetry to break. The random droplets give the instability somewhere to start.\n\nThis is a direct numerical integration, not a lookup table. Every pixel is updated from its neighbours every step, so the pattern you see is the actual solution of the equations.",
+      "math": "Gray-Scott model with concentrations $A, B \\in [0,1]$:\n\n$\\dfrac{\\partial A}{\\partial t} = D_A \\nabla^2 A - A B^2 + f(1-A)$\n\n$\\dfrac{\\partial B}{\\partial t} = D_B \\nabla^2 B + A B^2 - (f+k)B$\n\nWe integrate explicitly in time and approximate the Laplacian with the nine-point isotropic stencil used by Karl Sims:\n\n$\\nabla^2 A_{i,j} \\approx -A_{i,j} + 0.2\\sum_{\\text{orthogonal}} A + 0.05\\sum_{\\text{diagonal}} A$\n\nThe scheme is stable for the supported parameter ranges with $\\Delta t \\le 1.4$; values are clipped to $[0,1]$ after each step, which is standard and prevents runaway growth.\n\nTypical parameter regimes (Pearson's classification):\n\n- spots: $f \\approx 0.035$, $k \\approx 0.065$\n- worms: $f \\approx 0.078$, $k \\approx 0.061$\n- labyrinth: $f \\approx 0.029$, $k \\approx 0.057$\n- coral: $f \\approx 0.0545$, $k \\approx 0.062$",
+      "facts": [
+        "The model was introduced by Peter Gray and Stephen K. Scott in 1983.",
+        "Alan Turing proposed in 1952 that diffusion could drive pattern formation; such patterns are now called Turing patterns.",
+        "The same equations are used to model animal coat markings, coral growth and some chemical reactions."
+      ],
+      "simple": "Imagine two invisible liquids on a surface. One spreads quickly; the other spreads slowly and reacts with the first. Where the slow one is present, it consumes the fast one and makes more of itself.\n\nA uniform mixture is unstable. Tiny differences become spots, stripes, worms or branches. Nobody draws the pattern; it is the shape of the interaction. This is a mathematical model of chemistry, not a lab experiment.",
+      "what": "Chemical A is fed in and chemical B is removed. B reacts with A to produce more B, while A and B diffuse at different rates. The feed rate f and kill rate k move the system between pattern families. The seed is essential because a perfectly uniform field has no difference to amplify.",
+      "why": "This is a Turing pattern: diffusion, usually a smoothing force, can destabilise a uniform state when the two substances spread at different rates. The result is spontaneous spatial structure from an almost featureless beginning.",
+      "try_text": "Load Coral Growth, let it settle, then change only the feed rate by a small amount. Watch the pattern family shift. Compare Spots with Worms; the difference is a small region of the f–k plane.",
+      "notice": "The colours are chemical concentrations, not decoration. Every pixel is updated from its neighbours at every step. The pattern is the numerical solution of the equations, not a stored texture.",
+      "related": [
+        "brians_brain",
+        "life"
+      ],
+      "glossary_terms": [
+        "Diffusion",
+        "Reaction",
+        "Turing pattern",
+        "Equilibrium",
+        "Stability",
+        "Numerical integration"
+      ],
+      "guided_steps": [
+        {
+          "title": "Break the symmetry",
+          "body": "Without a seed, the uniform field stays uniform forever. The droplets are not decoration; they are the tiny difference the instability can amplify.",
+          "action": null
+        },
+        {
+          "title": "Grow coral",
+          "body": "Load Coral Growth and let it run. The branching edges are produced by the same two equations everywhere.",
+          "action": {
+            "preset": "rd-coral"
+          }
+        },
+        {
+          "title": "Move one knob",
+          "body": "Load Spots, then change the feed rate slightly. A small parameter change can select an entirely different pattern family.",
+          "action": {
+            "preset": "rd-spots"
+          }
+        },
+        {
+          "title": "A different anatomy",
+          "body": "Worms use the same model with different feed and kill values. Nothing in the code says 'worm'.",
+          "action": {
+            "preset": "rd-worms"
+          }
+        }
+      ],
+      "controls": {
+        "feed": {
+          "simple": "How quickly fresh chemical A is added. Small changes can switch the pattern between spots, stripes and worms.",
+          "deeper": "Feed rate f in the Gray-Scott equations. It replenishes A at rate f(1−A).",
+          "math": "∂A/∂t includes +f(1−A). Supported range 0.005–0.11; default 0.0545."
+        },
+        "kill": {
+          "simple": "How quickly chemical B is removed. Together with feed, it selects which shapes can survive.",
+          "deeper": "Kill rate k. B is removed at rate (f+k)B.",
+          "math": "∂B/∂t includes −(f+k)B. Supported range 0.03–0.075; default 0.062."
+        },
+        "dA": {
+          "simple": "How easily chemical A spreads. It must spread faster than B for patterns to form.",
+          "deeper": "Diffusion coefficient of A. The nine-point Laplacian is scaled by this value.",
+          "math": "D_A ∇²A; default 1.0, range 0.2–1.4."
+        },
+        "dB": {
+          "simple": "How easily chemical B spreads. Slower spreading sharpens the pattern.",
+          "deeper": "Diffusion coefficient of the activator B.",
+          "math": "D_B ∇²B; default 0.5, range 0.15–0.9."
+        },
+        "dt": {
+          "simple": "How much simulated time each calculation advances. Too large a value can make the numbers unstable.",
+          "deeper": "Explicit Euler time step. The supported maximum is 1.4 for this stencil.",
+          "math": "A ← A + dt·(D_A∇²A − AB² + f(1−A)); B ← B + dt·(D_B∇²B + AB² − (f+k)B)."
+        },
+        "seed_mode": {
+          "simple": "Where the first droplets appear. A perfectly even field would never start patterning.",
+          "deeper": "Selects the symmetry-breaking initial condition: random droplets, one seed, a ring, or fine noise."
+        }
+      }
+    },
+    "boids": {
+      "intuitive": "Each dot can see a small neighbourhood. It tries to do three things: avoid bumping into close neighbours, steer in roughly the same direction as nearby dots, and drift toward their average position.\n\nThose three urges are all any agent knows. The flock, with its coordinated turns and sudden splits, exists only as a pattern in their interactions.",
+      "how": "The perception radius decides who counts as a neighbour. A large radius creates tight, global coordination; a small radius creates local clusters that barely influence each other.\n\nThe weights matter more than the exact numbers. Too much separation and the flock explodes into a gas. Too much cohesion and it collapses into a dot. Alignment is what turns a crowd into a flock.\n\nThe observatory reports polarisation: the length of the mean velocity vector divided by the mean speed. Around 1 means every agent faces the same way; near 0 means headings cancel out. The centroid is the flock's average position, and the spread tells you how much space it occupies.\n\nTurn on the predator to see a different kind ofemergence: an empty bubble that travels with the hunter while the flock reforms behind it.",
+      "math": "For agent $i$ with position $\\mathbf{p}_i$ and velocity $\\mathbf{v}_i$, let $N_i$ be the neighbours within radius $r$, and $|N_i|$ their count.\n\n- Separation: $\\mathbf{s}_i = -\\dfrac{1}{|N_i|}\\sum_{j \\in N_i} (\\mathbf{p}_j - \\mathbf{p}_i)\\,w_{ij}$, with $w_{ij} = \\max(0, 1 - d_{ij}/r_s)$\n- Alignment: $\\mathbf{a}_i = \\dfrac{1}{|N_i|}\\sum_{j \\in N_i} \\mathbf{v}_j - \\mathbf{v}_i$\n- Cohesion: $\\mathbf{c}_i = \\dfrac{1}{|N_i|}\\sum_{j \\in N_i} \\mathbf{p}_j - \\mathbf{p}_i$\n\nEach term is normalised to unit length and added with its weight:\n\n$\\mathbf{v}_i \\leftarrow \\mathrm{clip}_{[v_{\\min}, v_{\\max}]}\\left(\\mathbf{v}_i + \\alpha_s\\hat{\\mathbf{s}}_i + \\alpha_a\\hat{\\mathbf{a}}_i + \\alpha_c\\hat{\\mathbf{c}}_i\\right)$\n\nDistances use the minimum-image convention when the world wraps: $\\Delta \\mathbf{p} \\leftarrow \\Delta \\mathbf{p} - \\mathrm{round}(\\Delta \\mathbf{p})$.\n\nPolarisation: $\\Phi = \\dfrac{\\lVert \\frac{1}{N}\\sum_i \\mathbf{v}_i \\rVert}{\\frac{1}{N}\\sum_i \\lVert \\mathbf{v}_i \\rVert} \\in [0,1]$.",
+      "facts": [
+        "The model comes from Craig Reynolds' 1987 paper 'Flocks, Herds, and Schools: A Distributed Behavioral Model'.",
+        "The name 'boid' is short for 'bird-oid'.",
+        "The same three rules are used in animation, crowd simulation and drone-swarm research."
+      ],
+      "simple": "Imagine a flock of birds. No bird knows where the flock is going. Each bird tries to do three local things: avoid crashing into close neighbours, fly in roughly the same direction as nearby birds, and stay near the group.\n\nThose three urges are all any bird knows. Coordination appears anyway. The birds here are simple agents, not a full biological model of real birds.",
+      "what": "Each agent sees neighbours inside a perception radius. Separation pushes away from crowding, alignment matches the average nearby velocity, and cohesion pulls toward the local centre. The three forces are weighted and added, then speed is clamped. No global controller exists.",
+      "why": "Flocking is emergence from local rules. Alignment is what turns a crowd into a coordinated group; separation prevents collapse; cohesion keeps the group from dispersing. Change a weight and the collective behaviour changes qualitatively.",
+      "try_text": "Load Murmuration and watch the whole group turn. Then load Predator and follow the empty bubble around the hunter. Finally reduce alignment to near zero and see the flock become a crowd.",
+      "notice": "Polarisation measures agreement: 1 means every agent faces the same way, 0 means headings cancel. It is a property of the group that no individual agent can sense.",
+      "related": [
+        "life",
+        "lorenz"
+      ],
+      "glossary_terms": [
+        "Emergence",
+        "Velocity",
+        "Acceleration",
+        "Neighbourhood",
+        "State",
+        "Determinism"
+      ],
+      "guided_steps": [
+        {
+          "title": "Find the leader",
+          "body": "Watch the flock for a few seconds and try to identify the bird that decides where everyone goes. There is no such bird. Every agent reacts only to its local neighbours.",
+          "action": null
+        },
+        {
+          "title": "See the three urges",
+          "body": "Murmuration shows alignment and cohesion working together. Watch how turns propagate through the group without a signal from the front.",
+          "action": {
+            "preset": "boids-murmuration"
+          }
+        },
+        {
+          "title": "Add a hunter",
+          "body": "The predator creates an empty bubble that travels with it. The flock reforms behind the threat without any agent planning the manoeuvre.",
+          "action": {
+            "preset": "boids-predator"
+          }
+        },
+        {
+          "title": "Break the flock",
+          "body": "Return to Controls and lower alignment. The group still avoids collisions, but the coordinated direction disappears. Alignment is the difference between a crowd and a flock.",
+          "action": null
+        }
+      ],
+      "controls": {
+        "separation": {
+          "simple": "How strongly each bird avoids getting too close to its neighbours. Too little and the flock collides; too much and it scatters.",
+          "deeper": "Weight of the repulsive separation steering term. The force falls off with distance inside the separation radius."
+        },
+        "alignment": {
+          "simple": "How strongly each bird tries to face the same way as nearby birds. This is what turns a crowd into a flock.",
+          "deeper": "Weight of the alignment term: average neighbour velocity minus the agent's own velocity."
+        },
+        "cohesion": {
+          "simple": "How strongly each bird drifts toward the average position of its neighbours. It keeps the group together.",
+          "deeper": "Weight of the attraction-to-local-centroid term."
+        },
+        "perception": {
+          "simple": "How far a bird can see. A larger radius lets information travel further through the flock.",
+          "deeper": "Neighbour radius in world units. Cost grows with local density and radius."
+        },
+        "max_speed": {
+          "simple": "The fastest an agent may move. It caps how quickly the flock can reorganise.",
+          "deeper": "Per-step speed clamp in world units; velocities are also floored at 0.35 of this value."
+        },
+        "predator": {
+          "simple": "Adds a hunter. Watch the flock open a moving empty space around it.",
+          "deeper": "Enables one additional chasing agent and changes the separation field."
+        },
+        "wrap": {
+          "simple": "When on, birds leaving one edge appear on the opposite edge.",
+          "deeper": "Uses minimum-image distances on a torus."
+        }
+      }
+    },
+    "mandelbrot": {
+      "intuitive": "Pick a point on the plane. Square it and add the original point. Do that again and again. Some points stay close to zero forever; others run away to infinity. Colour each pixel by how long it takes to escape.\n\nThe set of points that never escape has a boundary with structure at every scale. Zoom in anywhere on the edge and you keep finding spirals, filigree and tiny copies of the whole shape.",
+      "how": "The image is computed per pixel, not simulated over time, so there is no play button. Drag to pan, scroll to zoom, or use the deep-zoom presets.\n\nMax iterations controls the trade-off between speed and detail. When you zoom in, you need more iterations because boundary points take longer to escape; if the image looks blocky or the boundary is smeared, raise it.\n\nJulia mode fixes the constant c and varies the starting point z instead. Different c values give radically different shapes; the Douady rabbit and the dendrite are two classic examples. Every Julia set corresponds to a point in the Mandelbrot set, which is why the two modes belong together.",
+      "math": "Mandelbrot: $z_0 = 0$, $c$ = pixel coordinate, iterate\n\n$z_{n+1} = z_n^2 + c$.\n\nJulia: $z_0$ = pixel coordinate, $c$ fixed, same iteration.\n\nA point is considered escaped once $|z_n| > 2$; beyond that radius the orbit provably diverges. The escape time is smoothed so that bands do not show visible stair-steps:\n\n$\\nu = n + 1 - \\log_2\\!\\left(\\dfrac{\\log |z_n|}{\\log 2}\\right)$.\n\nThe set is contained in the disk $|c| \\le 2$, and its area is approximately 1.50659177. The main cardioid is the region where the fixed point is attracting; the period-2 bulb is attached on the left.\n\nRendering here runs in a Web Worker, band by band, so the interface stays responsive while a deep zoom is computed. The server-side reference implementation is used for previews and for the statistics in the observatory.",
+      "facts": [
+        "Benoit Mandelbrot popularised the set in 1980, building on work by Gaston Julia and Pierre Fatou.",
+        "The set's boundary is a fractal with Hausdorff dimension 2, despite having zero area.",
+        "Every zoom level contains miniature copies of the entire set."
+      ],
+      "simple": "Pick a point on a flat map. Square it, add the original point, and repeat. Some points stay near zero forever. Others run away to infinity. Colour each point by how long it takes to escape.\n\nThe set of points that never escape has an edge with detail at every scale. Zoom into the edge and you find spirals, filigree and tiny copies of the whole shape. The map is not a photograph; every pixel is calculated.",
+      "what": "The image is a map of a repeated calculation, not a simulation over time. For the Mandelbrot set the starting value is zero and the pixel determines the constant c. For a Julia set the constant is fixed and the pixel is the starting value. Escape time is the number of iterations before the value exceeds the escape radius.",
+      "why": "A simple deterministic iteration produces a boundary of unbounded complexity. The set is connected, its edge is fractal, and zooming reveals structures that echo the whole. This is complexity from repetition, not from randomness.",
+      "try_text": "Start at The Full Set. Zoom into Seahorse Valley and watch detail appear at smaller scales. Then raise Max iterations if the boundary looks smeared.",
+      "notice": "The colours outside the set are escape times, not temperatures or distances. The black interior is not 'one colour'; it is the region that did not escape within the iteration budget.",
+      "related": [
+        "lorenz",
+        "eca"
+      ],
+      "glossary_terms": [
+        "Fractal",
+        "Iteration",
+        "Escape-time fractal",
+        "Determinism",
+        "Stability"
+      ],
+      "guided_steps": [
+        {
+          "title": "One rule, every pixel",
+          "body": "Every pixel asks the same question: how many times can I repeat this calculation before I escape? The picture is the answer map.",
+          "action": null
+        },
+        {
+          "title": "Approach the edge",
+          "body": "The Full Set is only the beginning. The boundary is where the interesting structure lives.",
+          "action": {
+            "preset": "mandelbrot-full"
+          }
+        },
+        {
+          "title": "Go deeper",
+          "body": "Seahorse Valley reveals spirals and miniature copies. Zoom in; the renderer recalculates rather than stretching an image.",
+          "action": {
+            "preset": "mandelbrot-seahorse"
+          }
+        },
+        {
+          "title": "The same rule in another key",
+          "body": "A Julia set fixes c and varies the starting point. The Douady Rabbit is a different anatomy from the same iteration.",
+          "action": {
+            "preset": "julia-rabbit"
+          }
+        }
+      ],
+      "controls": {
+        "max_iter": {
+          "simple": "How many repetitions before the calculation gives up and calls a point trapped. More iterations reveal finer boundary detail but take longer.",
+          "deeper": "Escape-time iteration budget per pixel. Deep zooms generally need larger values."
+        },
+        "span": {
+          "simple": "How much of the map you are looking at. Smaller spans zoom in.",
+          "deeper": "Width of the complex-plane viewport. Precision limits appear at extreme zoom."
+        },
+        "center_x": {
+          "simple": "The horizontal position of the view.",
+          "deeper": "Real coordinate of the viewport centre."
+        },
+        "center_y": {
+          "simple": "The vertical position of the view.",
+          "deeper": "Imaginary coordinate of the viewport centre."
+        },
+        "set": {
+          "simple": "Choose the Mandelbrot set or a Julia set.",
+          "deeper": "Selects whether c or z0 is the pixel coordinate."
+        }
+      }
+    },
+    "lorenz": {
+      "intuitive": "Three numbers describe the state of a simplified convection cell. Each one changes according to the other two. The trajectory that results loops around two lobes like a butterfly and never repeats.\n\nStart two trajectories a millionth apart and they stay together for a while, then drift onto different wings. Both are following exactly the same equations with exactly the same parameters. The difference is not noise; it is the system's own instability.",
+      "how": "Rho is the heating that drives the flow. Below about 24.7 the system settles into a fixed point; above it, chaos appears. Sigma is the ratio of viscosity to thermal diffusivity, and beta is a geometric factor.\n\nThe camera is yours: drag to rotate, scroll to zoom. The trail shows recent history, with older points fading. Turn on the difference view in the Butterfly Lab to see the sensitivity directly.\n\nThe observatory reports a finite-time Lyapunov estimate. It is computed from a shadow trajectory that starts 1e-6 away and is renormalised whenever the separation grows too large. Positive values mean exponential separation; values near zero mean the orbit is periodic or converging.",
+      "math": "The Lorenz equations:\n\n$\\dfrac{dx}{dt} = \\sigma(y-x)$\n\n$\\dfrac{dy}{dt} = x(\\rho - z) - y$\n\n$\\dfrac{dz}{dt} = xy - \\beta z$\n\nWe integrate with classical fourth-order Runge-Kutta:\n\n$s_{n+1} = s_n + \\dfrac{h}{6}(k_1 + 2k_2 + 2k_3 + k_4)$,\n\nwith $k_1 = f(s_n)$, $k_2 = f(s_n + \\tfrac{h}{2}k_1)$, $k_3 = f(s_n + \\tfrac{h}{2}k_2)$, $k_4 = f(s_n + h k_3)$.\n\nThe classic parameters are $\\sigma = 10$, $\\rho = 28$, $\\beta = 8/3$. The origin is an unstable fixed point; the two other fixed points are $C^{\\pm} = (\\pm\\sqrt{\\beta(\\rho-1)}, \\pm\\sqrt{\\beta(\\rho-1)}, \\rho-1)$, which exist for $\\rho > 1$ and lose stability at $\\rho \\approx 24.74$.\n\nSensitivity estimate: with separation $d(t) = \\lVert s(t) - s'(t) \\rVert$,\n\n$\\lambda \\approx \\dfrac{1}{T}\\sum_k \\log\\dfrac{d_k}{d_0}$,\n\nusing Benettin renormalisation whenever $d_k$ exceeds $10^{-3}$.",
+      "facts": [
+        "Edward Lorenz discovered the effect in 1961 by restarting a weather simulation from rounded values.",
+        "The 'butterfly effect' name comes from the shape of the attractor and from Lorenz's 1972 talk title.",
+        "The attractor has fractal dimension approximately 2.06."
+      ],
+      "simple": "Imagine trying to predict the weather from three numbers. Each number changes depending on the other two. The path loops around two lobes like a butterfly and never repeats exactly.\n\nStart two nearly identical weather systems, a millionth apart. For a while they agree. Then they drift onto different wings. The rules are identical and there is no noise; the difference grows because the system is unstable. This is a mathematical model, not a real weather forecast.",
+      "what": "The three coupled equations move a point through phase space. The trajectory is attracted to a bounded, fractal set but never settles into a loop. Tiny differences are stretched along some directions and compressed along others; a positive finite-time Lyapunov estimate measures that stretching.",
+      "why": "This is deterministic chaos: the future is fixed by the state and equations, but practical prediction fails because uncertainty grows exponentially. Chaos is not randomness. The same initial state always follows the same path.",
+      "try_text": "Load Classic Butterfly and watch the wings. Then load Stable Equilibrium and raise rho above about 24.7 to see the fixed point lose stability. Finally open the Butterfly Lab and compare two copies a millionth apart.",
+      "notice": "The two trajectories do not separate because the computer is noisy. The separation is produced by the equations themselves. A more precise measurement only delays the divergence.",
+      "related": [
+        "mandelbrot",
+        "boids"
+      ],
+      "glossary_terms": [
+        "Chaos",
+        "Determinism",
+        "Attractor",
+        "Phase space",
+        "Sensitivity to initial conditions",
+        "Numerical integration",
+        "Divergence"
+      ],
+      "guided_steps": [
+        {
+          "title": "Three numbers, one path",
+          "body": "The point has no plan. Each coordinate changes according to the other two. The butterfly shape is a consequence of the equations.",
+          "action": null
+        },
+        {
+          "title": "The classic wings",
+          "body": "Classic Butterfly uses the famous parameters sigma 10, rho 28, beta 8/3. Let it run and watch the path switch lobes unpredictably.",
+          "action": {
+            "preset": "lorenz-classic"
+          }
+        },
+        {
+          "title": "Turn chaos off",
+          "body": "Stable Equilibrium lowers rho below the threshold. The trajectory settles instead of wandering. The same code produces order.",
+          "action": {
+            "preset": "lorenz-stable"
+          }
+        },
+        {
+          "title": "Two futures, one rule",
+          "body": "Open the Butterfly Lab for Lorenz and compare two initial conditions that differ by one millionth. The growing gap is the butterfly effect.",
+          "action": null
+        }
+      ],
+      "controls": {
+        "rho": {
+          "simple": "The heating that drives the flow. Above about 24.7 the system becomes chaotic; below it, the path settles.",
+          "deeper": "Rayleigh number ρ. The non-trivial fixed points lose stability near ρ ≈ 24.74."
+        },
+        "sigma": {
+          "simple": "How quickly the flow responds to differences in the first two numbers.",
+          "deeper": "Prandtl number σ, the ratio of viscosity to thermal diffusivity."
+        },
+        "beta": {
+          "simple": "A geometric factor in the vertical equation.",
+          "deeper": "Beta β, the aspect-ratio parameter; classic value 8/3."
+        },
+        "dt": {
+          "simple": "How much simulated time each calculation advances.",
+          "deeper": "RK4 step size h. Smaller values are more accurate but slower."
+        },
+        "x0": {
+          "simple": "The starting x position. Tiny changes here can lead to a different future.",
+          "deeper": "Initial x coordinate in phase space."
+        }
+      }
+    }
+  },
+  "daily_observations": {
+    "life": [
+      "A random soup of about one third live cells is near the critical density where activity persists longest.",
+      "The R-pentomino is five cells and stays active for more than a thousand generations.",
+      "Gliders are not cells but processes: the same pattern moves while the cells that compose it change."
+    ],
+    "brians_brain": [
+      "The refractory state is what makes waves instead of oscillations.",
+      "Two colliding wave fronts can annihilate each other, leaving a clean refractory scar.",
+      "A single firing cell can never start a wave; it needs exactly two firing neighbours."
+    ],
+    "langtons_ant": [
+      "The highway has period 104 and translates two cells diagonally every cycle.",
+      "Changing the starting board changes the transient but usually not the final highway.",
+      "With several ants, the trail itself becomes the interaction network."
+    ],
+    "eca": [
+      "Rule 90 is Pascal's triangle modulo 2.",
+      "Rule 30 is used as a random number generator in some software because its centre column passes statistical tests.",
+      "Rule 110 can simulate any computer, given enough rows and a suitable initial pattern."
+    ],
+    "reaction_diffusion": [
+      "A perfectly uniform field never patterns; the droplets exist to break symmetry.",
+      "The ratio of diffusion rates, not their absolute values, decides whether patterns form.",
+      "Coral and mitosis differ by less than 0.02 in feed and kill rates."
+    ],
+    "boids": [
+      "Polarisation near 1 means the flock is moving as one; near 0 means headings cancel.",
+      "Separation alone produces a gas; alignment is what creates a flock.",
+      "A predator changes the flock's shape more than its average speed."
+    ],
+    "mandelbrot": [
+      "The boundary of the set has infinite length and zero area.",
+      "Deep zooms require more iterations because boundary points take longer to escape.",
+      "The Douady rabbit's three ears correspond to a period-3 cycle."
+    ],
+    "lorenz": [
+      "Chaos appears above rho approximately 24.74.",
+      "Two trajectories can stay close for many time units and then separate completely.",
+      "The attractor never intersects itself, yet stays inside a bounded volume."
+    ]
+  },
+  "schema_version": 2
+}

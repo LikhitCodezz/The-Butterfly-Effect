@@ -1,0 +1,10 @@
+{
+  "name": "butterfly-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The Butterfly Engine — a local-first laboratory for emergent complexity.",
+  "scripts": {
+    "test": "node --test frontend/tests/"
+  }
+}
